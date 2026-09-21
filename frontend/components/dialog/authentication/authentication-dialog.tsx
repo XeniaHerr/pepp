@@ -31,7 +31,8 @@ export const AuthenticationDialog = (props: AuthenticationDialogProps) => {
   const [settings, setSettings] = useState<Setting[] | undefined>(undefined);
   const [isRegistering, setIsRegistering] = useState(false);
 
-  const is_authentication_enabled = false;
+    const is_authentication_enabled = settings?.find((s) => s.key === "reg-standard-enabled")?.value === "1";
+    console.log(is_authentication_enabled)
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -41,7 +42,8 @@ export const AuthenticationDialog = (props: AuthenticationDialogProps) => {
             key: [
               "auth-sso-oidc-name",
               "auth-sso-oidc-enabled",
-              "auth-standard-enabled",
+		"auth-standard-enabled",
+		"reg-standard-enabled",
             ],
           }
         );
@@ -74,7 +76,7 @@ export const AuthenticationDialog = (props: AuthenticationDialogProps) => {
             {standardEnabled && (
               <DialogDescription>
                 <span>
-                    {isRegistering ? "Zurück zur" :  is_authentication_enabled ? "Noch kein Konto?" : "Registrierung aktuell nicht möglich"}{" "}
+                    {isRegistering ? "Zurück zur" :  is_authentication_enabled ? "Noch kein Konto?" : "Registrierung aktuell nicht nötig/möglich"}{" "}
                 </span>
                 <span
                   onClick={() => setIsRegistering(!isRegistering && is_authentication_enabled)}

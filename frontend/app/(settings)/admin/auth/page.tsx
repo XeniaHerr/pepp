@@ -55,7 +55,8 @@ export default function IndexPage() {
             key: [
               "auth-sso-oidc-name",
               "auth-sso-oidc-enabled",
-              "auth-standard-enabled",
+		"auth-standard-enabled",
+		"reg-standard-enabled",
             ],
           }
         );
@@ -128,8 +129,22 @@ export default function IndexPage() {
               checked ? "1" : "0",
               ScalarType.Boolean
             )
+			  }
+	/>
+        <SwitchCard
+          title="Neue Registrierungen"
+        description="Nutzerinnen und Nutzer können neue Accounts erstellen"
+          initiallyChecked={
+            getSettingValue("reg-standard-enabled") === "0" ? false : true
           }
-        />
+          onCheckedChange={async (checked) =>
+            await changeSetting(
+              "reg-standard-enabled",
+              checked ? "1" : "0",
+              ScalarType.Boolean
+            )
+          }
+        />        
         <SwitchCard
           title="Open ID Connect Login"
           description="Fügt einen Login-Button zur Authentifizierung mittels anderem Provider hinzu. Die Schnittstelle muss von deinem Sysadmin eingerichtet werden."
