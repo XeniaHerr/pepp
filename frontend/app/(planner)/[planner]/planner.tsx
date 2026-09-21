@@ -327,7 +327,8 @@ export function PlannerPage({ umbrellaID }: PlannerPageProps) {
             <AlertTitle className="font-bold">
               Registrierung erforderlich!
             </AlertTitle>
-            <AlertDescription className="pr-8">
+              <AlertDescription className="pr-8">
+	      
               Diese Veranstaltung ist aus Kapazitätsgründen
               zulassungsbeschränkt. Bitte nimm an einem kurzen Quiz teil, damit
               wir einschätzen können, ob du diesen Kurs benötigst.
@@ -349,7 +350,7 @@ export function PlannerPage({ umbrellaID }: PlannerPageProps) {
             <AlertDescription className="pr-8">
               Du hast dich bereits für dieses Event registriert. Deine
               Registrierung ist eingegangen, jedoch haben wir diese noch nicht
-              bearbeitet.
+              bearbeitet. Du erhältst eine Mail sobald das geschiet.
             </AlertDescription>
           </Alert>
         </section>

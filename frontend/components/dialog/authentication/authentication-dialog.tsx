@@ -31,6 +31,7 @@ export const AuthenticationDialog = (props: AuthenticationDialogProps) => {
   const [settings, setSettings] = useState<Setting[] | undefined>(undefined);
   const [isRegistering, setIsRegistering] = useState(false);
 
+  const is_authentication_enabled = false;
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -73,13 +74,13 @@ export const AuthenticationDialog = (props: AuthenticationDialogProps) => {
             {standardEnabled && (
               <DialogDescription>
                 <span>
-                  {isRegistering ? "Zurück zur" : "Noch kein Konto?"}{" "}
+                    {isRegistering ? "Zurück zur" :  is_authentication_enabled ? "Noch kein Konto?" : "Registrierung aktuell nicht möglich"}{" "}
                 </span>
                 <span
-                  onClick={() => setIsRegistering(!isRegistering)}
+                  onClick={() => setIsRegistering(!isRegistering && is_authentication_enabled)}
                   className="text-blue-500 hover:underline cursor-pointer"
                 >
-                  {isRegistering ? "Anmeldung" : "Registrieren"}
+                    {isRegistering ? "Anmeldung" :  is_authentication_enabled  ? "Registrieren" :  " "}
                 </span>
               </DialogDescription>
             )}
